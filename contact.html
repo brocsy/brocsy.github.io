@@ -25,9 +25,7 @@
     <h2 class="section-title">Get in Touch</h2>
     <p style="margin-bottom: 1.5rem;">Interested in joining the choir, booking us for an event, or coming along to a rehearsal? Send us a message below.</p>
 
-    <form class="contact-form" action="https://formspree.io/f/mljbkleb" method="POST">
-      <input type="hidden" name="_next" value="https://brocsy.github.io/thanks.html">
-
+    <form id="contact-form" class="contact-form" action="https://formspree.io/f/mljbkleb" method="POST">
       <div class="form-group">
         <label for="name">Your Name</label>
         <input type="text" id="name" name="name" required>
@@ -48,7 +46,8 @@
         <textarea id="message" name="message" rows="5" required></textarea>
       </div>
 
-      <button type="submit" class="btn">Send Message</button>
+      <button type="submit" id="submit-btn" class="btn">Send Message</button>
+      <p id="form-status" style="margin-top: 1rem; color: #b00020;"></p>
       <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
         By submitting this form, you consent to us using your details to respond to your enquiry. Read our <a href="privacy.html">Privacy Policy</a>.
       </p>
@@ -59,6 +58,42 @@
     <p>&copy; Torridge Male Voice Choir. All rights reserved.</p>
     <a href="privacy.html">Privacy Policy</a>
   </footer>
+
+  <script>
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const data = new FormData(event.target);
+
+      try {
+        const response = await fetch(event.target.action, {
+          method: form.method,
+          body: data,
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (response.ok) {
+          window.location.href = "thanks.html";
+        } else {
+          status.textContent = "Oops! There was a problem submitting your form. Please try again.";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+        }
+      } catch (error) {
+        status.textContent = "Network error. Please check your connection and try again.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+  </script>
 
 </body>
 </html>
