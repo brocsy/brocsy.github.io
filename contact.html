@@ -168,6 +168,7 @@
     const form = document.getElementById('contact-form');
     const statusBox = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
+    const redirectUrl = 'thankyou.html';
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -201,13 +202,8 @@
 
         const result = await response.json();
 
-        if (response.status === 200) {
-          statusBox.textContent = 'Thank you! Your message has been sent.';
-          statusBox.className = 'success';
-          form.reset();
-          if (window.hcaptcha) {
-            window.hcaptcha.reset();
-          }
+        if (response.ok && result.success) {
+          window.location.href = redirectUrl;
         } else {
           statusBox.textContent = result.message || 'Something went wrong. Please try again.';
           statusBox.className = 'error';
